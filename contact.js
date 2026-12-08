@@ -1,8 +1,9 @@
 // 작업 문의하기 — 버튼을 누르면 사이트 안에서 바로 문의 글을 써서 보내는 창이 뜹니다.
-// 보내기는 FormSubmit(formsubmit.co)이 작업용 메일로 바로 보내 줍니다(어느 주소에서 열어도 동작).
-// 처음 한 번은 작업용 메일로 온 FormSubmit의 Activate 메일에서 버튼을 눌러 켜야 합니다.
+// 보내기는 Web3Forms(web3forms.com)가 작업용 메일로 바로 보내 줍니다(어느 주소에서 열어도 동작).
+// 아래 FORM_KEY에 Web3Forms에서 받은 Access Key를 넣어야 합니다. 이 키는 사이트에 공개돼도 되는 값입니다(비밀번호 아님).
 (() => {
   const MAIL = 'babababa36104@gmail.com';
+  const FORM_KEY = '06938f91-0cf0-4c7b-bd33-64457a7d58ec'; // ← Web3Forms Access Key
   const dlg = document.createElement('dialog');
   dlg.className = 'contact-dialog';
   dlg.innerHTML = `
@@ -53,13 +54,13 @@
     e.preventDefault();
     const data = new FormData(form);
     if (data.get('bot-field')) return; // 스팸 로봇이 채우는 칸
-    // FormSubmit(formsubmit.co)이 내용을 작업용 메일로 바로 보내 줌 — 메일 앱이 없어도 됨
-    // 처음 한 번은 FormSubmit이 작업용 메일로 "Activate Form" 메일을 보냄 → 그 메일의 버튼을 눌러야 이후 문의가 들어옴
+    // Web3Forms가 내용을 작업용 메일로 바로 보내 줌 — 메일 앱이 없어도 됨
     const kind = data.get('type') + (data.get('type_other') ? ' — ' + data.get('type_other') : '');
     const payload = {
-      _subject: '[작업 문의] ' + data.get('name') + ' · ' + kind,
-      _template: 'table',
-      _replyto: data.get('email'),
+      access_key: FORM_KEY,
+      subject: '[작업 문의] ' + data.get('name') + ' · ' + kind,
+      from_name: '포트폴리오 사이트 문의',
+      replyto: data.get('email'),
       이름: data.get('name'),
       답장메일: data.get('email'),
       맡기고싶은일: kind,
@@ -67,7 +68,7 @@
     };
     status.textContent = '보내는 중…';
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
       form.reset(); other.hidden = true; otherInput.required = false;
