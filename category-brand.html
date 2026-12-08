@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브랜드 스토리 — 백하영</title>
+<meta name="description" content="로고 · 색 · 캐릭터로 브랜드의 이야기를 세우는 작업">
+<meta property="og:title" content="브랜드 스토리 — 백하영">
+<meta property="og:description" content="로고 · 색 · 캐릭터로 브랜드의 이야기를 세우는 작업">
+<meta property="og:image" content="assets/g/iris.jpg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script>if (window.top !== window.self) document.documentElement.classList.add("embedded");</script>
+</head>
+<body>
+
+<header class="gnb">
+  <div class="wrap">
+    <a class="logo" href="index.html">백하영<span>BAEK HAYOUNG</span></a>
+    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html#work" aria-current="page">WORK</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="index.html#contact">CONTACT</a></li>
+      <li class="menu-cta"><a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="detail-head">
+    <div class="wrap">
+      <p class="label">Gallery · Brand Story</p>
+      <h1>브랜드 스토리</h1>
+      <p class="tag">로고 · 색 · 캐릭터로 브랜드의 이야기를 세우는 작업</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid3">
+        <li><a href="gallery-iris.html"><div class="g-thumb"><img src="assets/g/iris.jpg" alt="IRIS 이리스" loading="lazy"></div><div class="cat-info"><strong>IRIS 이리스</strong><span>브랜드 기획 · 홍보/광고 디자인 제안서 · 개인 작업 · 가상 프로젝트</span></div><span class="more">자세히 보기 →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pager">
+      <a class="link" href="index.html#gallery">← 갤러리로</a>
+      <span class="cat-links"><a class="link" href="category-site-app.html">사이트 · 앱</a><a class="link" href="category-goods.html">굿즈 · 패키지</a><a class="link" href="category-editorial.html">편집 · 포스터</a></span>
+      <a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 백하영 · BAEK HAYOUNG · 작업 이미지는 본인 작업입니다</div></footer>
+
+<div class="float-cta"><a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a></div>
+
+<script>
+  const t = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? '✕' : '☰'; });
+</script>
+<script src="rotate.js"></script>
+<script src="thumb-focus.js"></script>
+<script src="contact.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

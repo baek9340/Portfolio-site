@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백하영 · IP 브랜드 웹 · 앱 · 굿즈 디자이너</title>
+<meta name="description" content="브랜드 스토리를 사이트부터 굿즈까지 세트로 구현합니다.">
+<meta property="og:title" content="백하영 · IP 브랜드 웹 · 앱 · 굿즈 디자이너">
+<meta property="og:description" content="브랜드 스토리를 사이트부터 굿즈까지 세트로 구현합니다.">
+<meta property="og:image" content="assets/w03_thumb.jpg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script>if (window.top !== window.self) document.documentElement.classList.add("embedded");</script>
+</head>
+<body>
+
+
+<header class="gnb">
+  <div class="wrap">
+    <a class="logo" href="index.html">백하영<span>BAEK HAYOUNG</span></a>
+    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html#work">WORK</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="index.html#contact">CONTACT</a></li>
+      <li class="menu-cta"><a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-visual hero-3d" role="region" aria-roledescription="작업 고르기" aria-label="작업물 입체 보기 — 끌어서 돌리고 화살표로 바꾸기" tabindex="0">
+      <canvas aria-hidden="true"></canvas>
+      <div class="stage">
+        <button class="stage-arrow prev" type="button" aria-label="이전 작업">←</button>
+        <button class="stage-arrow next" type="button" aria-label="다음 작업">→</button>
+        <div class="stage-name" aria-live="polite">
+          <span class="count">01 / 03</span>
+          <strong>GLOW</strong>
+          <span class="kind">무드등 DESK + 조약돌 타이머 MINI 세트</span>
+          <a class="more" href="work-02.html">자세히 보기 →</a>
+        </div>
+        <p class="stage-hint">끌어서 이리저리 돌려 보기</p>
+        <button class="stage-reset" type="button" aria-label="처음 정면 방향으로 되돌리기">↺ 되돌리기</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="name">백하영 · BAEK HAYOUNG</p>
+      <p class="role">IP 브랜드 웹 · 앱 · 굿즈 디자이너</p>
+      <h1><span class="line">브랜드 스토리를 사이트부터 굿즈까지</span><span class="line">세트로 구현합니다.</span></h1>
+      <a class="btn on-dark" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a>
+    </div>
+  </section>
+  <script src="hero-intro.js"></script>
+  <script src="hero-3d.js"></script>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="label">Work</p>
+      <ul class="works">
+        <li class="card">
+          <a href="work-01.html">
+            <div class="thumb"><img src="assets/w01_thumb.jpg" alt="하루온 앱 홈 화면과 주간 캘린더 화면" loading="lazy"></div>
+            <div class="info">
+              <div class="meta"><strong>01 하루온 HARU:ON</strong><span>모바일 앱 · UI/UX</span><span>개인 작업</span></div>
+              <div><h3>흩어진 일정을 하나로 모아,<br>하루를 명확하게 정리해 주는 데일리 플래너.</h3><p>UI/UX 앱 기획</p></div>
+              <span class="more">자세히 보기 →</span>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a href="work-02.html">
+            <div class="thumb"><img src="assets/w02_thumb.jpg" alt="GLOW DESK 제품 사진과 프로젝트 소개" loading="lazy"></div>
+            <div class="info">
+              <div class="meta"><strong>02 GLOW</strong><span>제품 · 앱</span><span>개인 작업</span></div>
+              <div><h3>아무것도 하지 않아도 괜찮은<br>10분을 위한 물멍 휴식 제품</h3><p>제품 디자인, UI/UX 앱 기획</p></div>
+              <span class="more">자세히 보기 →</span>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a href="work-03.html">
+            <div class="thumb"><img src="assets/w03_thumb.jpg" alt="국립중앙박물관 × 웨이크메이크 콜라보 화장품 세트" loading="lazy"></div>
+            <div class="info">
+              <div class="meta"><strong>03 국립중앙박물관 × 웨이크메이크</strong><span>패키지 · 굿즈</span><span>개인 작업 · 가상 콜라보 제안</span></div>
+              <div><h3>전통 공예와<br>현대 뷰티의 연결</h3><p>콜라보레이션 제품 제안</p></div>
+              <span class="more">자세히 보기 →</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <p class="label">Gallery</p>
+      <h2>카테고리별 작업</h2>
+      <ul class="cats">
+        <li><a href="category-brand.html"><div class="rotator" data-rotate><img src="assets/g/iris.jpg" alt="IRIS 이리스" class="on" loading="lazy"></div><div class="cat-info"><strong>브랜드 스토리</strong><span>Brand Story · 1개</span></div><span class="more">자세히 보기 →</span></a></li>
+        <li><a href="category-site-app.html"><div class="rotator" data-rotate><img src="assets/w01_thumb.jpg" alt="하루온 HARU:ON" class="on" loading="lazy"><img src="assets/w02_thumb.jpg" alt="GLOW APP" loading="lazy"></div><div class="cat-info"><strong>사이트 · 앱</strong><span>Site · App · 2개</span></div><span class="more">자세히 보기 →</span></a></li>
+        <li><a href="category-goods.html"><div class="rotator" data-rotate><img src="assets/w03_thumb.jpg" alt="국립중앙박물관 × 웨이크메이크" class="on" loading="lazy"><img src="assets/g/milk.jpg" alt="서울우유 봄꽃 패키지" loading="lazy"></div><div class="cat-info"><strong>굿즈 · 패키지</strong><span>Goods · Package · 2개</span></div><span class="more">자세히 보기 →</span></a></li>
+        <li><a href="category-editorial.html"><div class="rotator" data-rotate><img src="assets/g/ogam-poster.jpg" alt="오감 OGAM 전시 포스터" class="on" loading="lazy"><img src="assets/g/myzine.jpg" alt="마이진 잡지" loading="lazy"><img src="assets/g/hooray.jpg" alt="허레이 멜팅페이퍼 광고 포스터" loading="lazy"><img src="assets/g/public-ad.jpg" alt="공익광고 포스터" loading="lazy"><img src="assets/g/tape.jpg" alt="테이프 발상 포스터" loading="lazy"></div><div class="cat-info"><strong>편집 · 포스터</strong><span>Editorial · Poster · 5개</span></div><span class="more">자세히 보기 →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <p class="label">Services</p>
+      <h2>맡길 수 있는 일</h2>
+      <ul class="services">
+        <li><h3>브랜드 웹사이트</h3><p>기획부터 실제 주소 배포까지</p></li>
+        <li><h3>앱 화면 UI</h3><p>흐름 설계 · 와이어프레임 · 화면 디자인</p></li>
+        <li><h3>굿즈 · 패키지 목업</h3><p>패턴 · 색 규칙을 품목마다 맞춘 목업</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <p class="label">Process</p>
+      <h2>일하는 순서</h2>
+      <ol class="process">
+        <li><strong>문의</strong><span>메일로 맡기고 싶은 일</span></li>
+        <li><strong>상담</strong><span>브랜드 이야기 · 일정 확인</span></li>
+        <li><strong>시안</strong><span>색 · 로고 규칙과 첫 화면</span></li>
+        <li><strong>수정</strong><span>피드백 반영</span></li>
+        <li><strong>전달</strong><span>파일 · 배포 주소 전달</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2>작업 문의하기</h2>
+      <a class="mail" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">babababa36104@gmail.com</a>
+      <p class="note">지금 작업 가능 · 보통 하루 안에 답장 · 견적은 메일로 문의</p>
+      <a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 백하영 · BAEK HAYOUNG · 작업 이미지는 본인 작업입니다</div></footer>
+
+<div class="float-cta"><a class="btn" href="mailto:babababa36104@gmail.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기</a></div>
+
+<script>
+  const t = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? '✕' : '☰'; });
+</script>
+<script src="rotate.js"></script>
+<script src="thumb-focus.js"></script>
+<form name="contact" netlify netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="email"><select name="type"></select><input name="type_other"><textarea name="message"></textarea></form>
+<script src="contact.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
