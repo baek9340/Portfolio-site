@@ -1,7 +1,6 @@
 // 작업 문의하기 — 버튼을 누르면 사이트 안에서 바로 문의 글을 써서 보내는 창이 뜹니다.
-// 보내기는 Netlify Forms로 처리됩니다(배포된 주소에서만 실제로 전송됨).
-// 받은 문의를 메일로 받으려면: Netlify 사이트 관리 > Forms > Form notifications > Email notification 에 작업용 메일을 등록.
-// 내 컴퓨터(file://)에서 열면 전송 대신 메일 앱으로 넘어갑니다.
+// 보내기는 FormSubmit(formsubmit.co)이 작업용 메일로 바로 보내 줍니다(어느 주소에서 열어도 동작).
+// 처음 한 번은 작업용 메일로 온 FormSubmit의 Activate 메일에서 버튼을 눌러 켜야 합니다.
 (() => {
   const MAIL = 'babababa36104@gmail.com';
   const dlg = document.createElement('dialog');
@@ -53,16 +52,24 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    // 내 컴퓨터 · GitHub Pages에서는 폼을 받을 서버가 없으니 메일 앱으로 내용을 채워 넘김
-    if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
-      const body = `이름: ${data.get('name')}\n답장 메일: ${data.get('email')}\n맡기고 싶은 일: ${data.get('type')}${data.get('type_other') ? ' — ' + data.get('type_other') : ''}\n\n${data.get('message')}`;
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('[작업 문의] ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
-      return;
-    }
+    if (data.get('bot-field')) return; // 스팸 로봇이 채우는 칸
+    // FormSubmit(formsubmit.co)이 내용을 작업용 메일로 바로 보내 줌 — 메일 앱이 없어도 됨
+    // 처음 한 번은 FormSubmit이 작업용 메일로 "Activate Form" 메일을 보냄 → 그 메일의 버튼을 눌러야 이후 문의가 들어옴
+    const kind = data.get('type') + (data.get('type_other') ? ' — ' + data.get('type_other') : '');
+    const payload = {
+      _subject: '[작업 문의] ' + data.get('name') + ' · ' + kind,
+      _template: 'table',
+      _replyto: data.get('email'),
+      이름: data.get('name'),
+      답장메일: data.get('email'),
+      맡기고싶은일: kind,
+      내용: data.get('message'),
+    };
     status.textContent = '보내는 중…';
     try {
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
       form.reset(); other.hidden = true; otherInput.required = false;
       status.textContent = '보냈습니다. 적어 주신 메일로 답장드릴게요.';
     } catch {
