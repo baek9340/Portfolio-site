@@ -73,8 +73,8 @@
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
       form.reset(); other.hidden = true; otherInput.required = false;
       status.textContent = '보냈습니다. 적어 주신 메일로 답장드릴게요.';
-    } catch {
-      status.innerHTML = `보내지 못했습니다. <a href="mailto:${MAIL}">${MAIL}</a>로 직접 보내 주세요.`;
+    } catch (err) {
+      status.innerHTML = `보내지 못했습니다(${String(err.message || err).replace(/</g, '&lt;')}). <a href="mailto:${MAIL}">${MAIL}</a>로 직접 보내 주세요.`;
     }
   });
 })();
