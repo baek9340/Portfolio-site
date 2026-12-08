@@ -455,3 +455,10 @@ html.embedded body { padding-bottom: 0; }
 /* 학생 지시: 편집 · 포스터의 세로 포스터는 잘리지 않게 포스터 비율(1400×1980) 박스로 — 세 장을 한 줄에 모음 */
 .g-thumb.tall { aspect-ratio: 1400 / 1980; }
 .g-thumb.tall img { object-position: 50% 50% !important; }
+
+/* 학생 지시: 첫 문장 · 360° 안내 문구 둘 다 메뉴 아래로 메뉴 높이만큼(--header-h) 띄운 자리에 — 데스크탑
+   (안내 문구는 hero-3d.js가 첫 문장 첫 줄과 같은 높이로 맞춤) */
+@media (min-width: 861px) {
+  .hero { align-items: stretch; padding: var(--header-h) 0; }
+  .hero .wrap { height: auto; }
+}
