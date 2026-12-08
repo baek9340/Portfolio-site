@@ -422,7 +422,7 @@ html.embedded body { padding-bottom: 0; }
 .stage-name.swap > :nth-child(3) { animation-delay: .12s; }
 .stage-name.swap > :nth-child(4) { animation-delay: .18s; }
 @keyframes stage-name-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.stage-hint { position: absolute; top: 0; left: 50%; transform: translateX(-50%); margin: 0; font-size: var(--size-small); color: var(--color-hero-sub); letter-spacing: var(--tracking-label); transition: opacity .6s var(--ease); }
+.stage-hint { position: absolute; top: 0; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: var(--size-small); color: var(--color-hero-sub); letter-spacing: var(--tracking-label); transition: opacity .6s var(--ease); }
 .stage-hint.off { opacity: 0; }
 @media (max-width: 860px) {
   /* 태블릿 · 폰: 첫 문장(위)과 이름 · 버튼(아래) 사이 가운데에 장면 */

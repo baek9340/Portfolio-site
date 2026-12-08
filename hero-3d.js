@@ -573,6 +573,15 @@
   const wake = () => { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } };
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(box);
-  window.addEventListener('resize', () => { resize(); wake(); });
-  resize(); ui(); wake();
+  // 학생 지시: 안내 문구를 첫 문장 첫 줄("브랜드 스토리를…")과 같은 높이에 — 데스크탑에서만 (폰은 제목이 장면 위에 따로 있음)
+  const h1 = document.querySelector('.hero h1');
+  const alignHint = () => {
+    if (!hint || !h1 || innerWidth < 861) { if (hint) hint.style.top = ''; return; }
+    const line = parseFloat(getComputedStyle(h1).lineHeight) || h1.offsetHeight;
+    const top = h1.getBoundingClientRect().top + line / 2 - stage.getBoundingClientRect().top - hint.offsetHeight / 2;
+    hint.style.top = Math.round(top) + 'px';
+  };
+  window.addEventListener('resize', () => { resize(); alignHint(); wake(); });
+  if (document.fonts) document.fonts.ready.then(alignHint);
+  resize(); alignHint(); ui(); wake();
 })();
